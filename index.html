@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#ffffff">
+    <meta name="description" content="NEXA - Think. Ask. Discover. Your intelligent chat companion.">
+
+    <title>NEXA — AI Chat Assistant</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">N</div>
+            <span>NEXA<span class="brand-dot">.</span></span>
+        </div>
+
+        <button class="new-chat" id="newChat">
+            <span>＋</span> New conversation
+        </button>
+
+        <div class="sidebar-label">YOUR WORKSPACE</div>
+
+        <div class="navigation">
+            <button class="nav-item active">
+                <span>◫</span> All conversations
+            </button>
+
+            <button class="nav-item" id="clearChats">
+                <span>↻</span> Clear conversations
+            </button>
+        </div>
+
+        <div class="sidebar-label history-label">RECENT CHATS</div>
+
+        <div class="history-list" id="historyList">
+            <p class="history-empty">Your conversations will appear here.</p>
+        </div>
+
+        <div class="sidebar-bottom">
+
+            <div class="user-profile">
+                <div class="user-avatar">A</div>
+
+                <div class="user-details">
+                    <h4>Alex Morgan</h4>
+                    <p>Personal workspace</p>
+                </div>
+
+                <span class="profile-menu">···</span>
+            </div>
+
+            <div class="sidebar-footer">
+                NEXA © 2026
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main">
+
+        <!-- TOP NAVIGATION -->
+
+        <header class="topbar">
+
+            <div class="top-left">
+                <button class="mobile-menu" id="menuToggle">☰</button>
+
+                <div class="breadcrumb">
+                    Workspace <span>/</span> <strong>Assistant</strong>
+                </div>
+            </div>
+
+            <div class="top-right">
+                <span class="online-status">
+                    <span></span> SYSTEM ONLINE
+                </span>
+
+                <div class="top-avatar">A</div>
+            </div>
+
+        </header>
+
+
+        <!-- CHAT AREA -->
+
+        <section class="chat-area" id="chatArea">
+
+            <div class="welcome-screen" id="welcomeScreen">
+
+                <div class="welcome-icon">
+                    N<span>.</span>
+                </div>
+
+                <div class="welcome-label">
+                    YOUR INTELLIGENT COMPANION
+                </div>
+
+                <h1>
+                    What can I help<br>
+                    you <span>discover?</span>
+                </h1>
+
+                <p class="welcome-description">
+                    Ask anything. Explore ideas. Get things done.<br>
+                    A little intelligence goes a long way.
+                </p>
+
+
+                <!-- SUGGESTED PROMPTS -->
+
+                <div class="suggestion-grid">
+
+                    <button class="suggestion" data-prompt="Explain artificial intelligence in simple words.">
+                        <span>✳</span>
+                        <div>
+                            <h3>Explore AI</h3>
+                            <p>Understand artificial intelligence</p>
+                        </div>
+                        <b>↗</b>
+                    </button>
+
+                    <button class="suggestion" data-prompt="Give me five creative website project ideas.">
+                        <span>⌘</span>
+                        <div>
+                            <h3>Get creative</h3>
+                            <p>Discover new project ideas</p>
+                        </div>
+                        <b>↗</b>
+                    </button>
+
+                    <button class="suggestion" data-prompt="Teach me an interesting fact about the universe.">
+                        <span>◉</span>
+                        <div>
+                            <h3>Learn something</h3>
+                            <p>Discover something interesting</p>
+                        </div>
+                        <b>↗</b>
+                    </button>
+
+                    <button class="suggestion" data-prompt="Give me some productivity tips for students.">
+                        <span>⌁</span>
+                        <div>
+                            <h3>Be productive</h3>
+                            <p>Make your day more effective</p>
+                        </div>
+                        <b>↗</b>
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- MESSAGES -->
+
+            <div class="messages hidden" id="messages"></div>
+
+        </section>
+
+
+        <!-- INPUT AREA -->
+
+        <footer class="input-section">
+
+            <form class="input-container" id="chatForm">
+
+                <textarea
+                    id="messageInput"
+                    placeholder="Ask NEXA anything..."
+                    rows="1"
+                    maxlength="4000"
+                    aria-label="Message NEXA"
+                ></textarea>
+
+                <div class="input-bottom">
+
+                    <div class="input-hint">
+                        <span>✧</span> Your curious mind starts here.
+                    </div>
+
+                    <button type="submit" class="send-button" id="sendButton" aria-label="Send message">
+                        ↑
+                    </button>
+
+                </div>
+
+            </form>
+
+            <p class="disclaimer">
+                NEXA is a frontend demo. Responses are simulated, not generated by a real AI model.
+            </p>
+
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
