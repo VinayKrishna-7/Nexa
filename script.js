@@ -1,0 +1,482 @@
+const chatForm = document.getElementById("chatForm");
+const messageInput = document.getElementById("messageInput");
+const messages = document.getElementById("messages");
+
+const welcomeScreen = document.getElementById("welcomeScreen");
+const historyList = document.getElementById("historyList");
+
+const newChatButton = document.getElementById("newChat");
+const clearChatsButton = document.getElementById("clearChats");
+
+const sendButton = document.getElementById("sendButton");
+
+let conversations = [];
+let activeConversation = null;
+let isThinking = false;
+
+
+// CREATE CONVERSATION
+
+function createConversation() {
+
+    const conversation = {
+        id: Date.now() + Math.random(),
+        title: "New conversation",
+        messages: []
+    };
+
+    conversations.unshift(conversation);
+
+    activeConversation = conversation;
+
+    renderHistory();
+    renderMessages();
+
+    return conversation;
+}
+
+
+// NEW CHAT
+
+function newChat() {
+
+    if (isThinking) return;
+
+    activeConversation = null;
+
+    welcomeScreen.classList.remove("hidden");
+    messages.classList.add("hidden");
+
+    messageInput.value = "";
+    messageInput.focus();
+
+    renderHistory();
+}
+
+newChatButton.addEventListener("click", newChat);
+
+
+// RENDER HISTORY
+
+function renderHistory() {
+
+    if (conversations.length === 0) {
+
+        historyList.innerHTML =
+            '<p class="history-empty">Your conversations will appear here.</p>';
+
+        return;
+    }
+
+    historyList.innerHTML = "";
+
+    conversations.forEach(conversation => {
+
+        const button = document.createElement("button");
+
+        button.className = "history-item";
+
+        if (activeConversation &&
+            conversation.id === activeConversation.id) {
+
+            button.classList.add("active");
+        }
+
+        button.textContent = conversation.title;
+
+        button.addEventListener("click", () => {
+
+            if (isThinking) return;
+
+            activeConversation = conversation;
+
+            renderHistory();
+            renderMessages();
+
+            document.getElementById("sidebar").classList.remove("open");
+
+        });
+
+        historyList.appendChild(button);
+
+    });
+
+}
+
+
+// RENDER MESSAGES
+
+function renderMessages() {
+
+    welcomeScreen.classList.add("hidden");
+    messages.classList.remove("hidden");
+
+    messages.innerHTML = "";
+
+    if (!activeConversation) return;
+
+    activeConversation.messages.forEach(message => {
+
+        addMessageToScreen(
+            message.role,
+            message.text
+        );
+
+    });
+
+    messages.scrollTop = messages.scrollHeight;
+
+}
+
+
+// ADD MESSAGE TO SCREEN
+
+function addMessageToScreen(role, text) {
+
+    const row = document.createElement("div");
+
+    row.className = "message-row";
+
+    const avatar = document.createElement("div");
+
+    avatar.className = "message-avatar";
+
+    avatar.textContent = role === "user" ? "A" : "N";
+
+    if (role === "user") {
+        avatar.classList.add("user-message-avatar");
+    }
+
+    const body = document.createElement("div");
+
+    body.className = "message-body";
+
+    const name = document.createElement("div");
+
+    name.className = "message-name";
+
+    name.textContent = role === "user"
+        ? "Alex Morgan"
+        : "NEXA";
+
+    const content = document.createElement("div");
+
+    content.className = "message-text";
+
+    content.textContent = text;
+
+    body.appendChild(name);
+    body.appendChild(content);
+
+    if (role === "assistant") {
+
+        const actions = document.createElement("div");
+
+        actions.className = "message-actions";
+
+        const copyButton = document.createElement("button");
+
+        copyButton.textContent = "Copy";
+
+        copyButton.addEventListener("click", async () => {
+
+            try {
+
+                await navigator.clipboard.writeText(text);
+
+                copyButton.textContent = "Copied!";
+
+                setTimeout(() => {
+                    copyButton.textContent = "Copy";
+                }, 1500);
+
+            } catch {
+
+                copyButton.textContent = "Copy unavailable";
+
+            }
+
+        });
+
+        actions.appendChild(copyButton);
+
+        body.appendChild(actions);
+
+    }
+
+    row.appendChild(avatar);
+    row.appendChild(body);
+
+    messages.appendChild(row);
+
+    return row;
+
+}
+
+
+// SIMULATED CHATBOT RESPONSE
+
+function generateResponse(text) {
+
+    const query = text.toLowerCase();
+
+    if (query.includes("hello") ||
+        query.includes("hi") ||
+        query.includes("hey")) {
+
+        return "Hey there! 👋 Welcome to NEXA. How can I help you today?";
+
+    }
+
+    if (query.includes("who are you") ||
+        query.includes("what are you")) {
+
+        return "I'm NEXA, your friendly chat companion. This is a frontend demonstration, so my responses are simulated rather than generated by an actual AI model.";
+
+    }
+
+    if (query.includes("project") ||
+        query.includes("website")) {
+
+        return "That's exciting! Building projects is a great way to improve your skills. Start with a clear idea, create a clean interface, focus on user experience, and keep improving. What kind of project are you working on?";
+
+    }
+
+    if (query.includes("html") ||
+        query.includes("css") ||
+        query.includes("javascript") ||
+        query.includes("coding")) {
+
+        return "Great topic! HTML structures your webpage, CSS makes it beautiful, and JavaScript brings it to life. My suggestion is to build small projects and practise consistently.";
+
+    }
+
+    if (query.includes("thank")) {
+
+        return "You're very welcome! 😊 Happy to help. Feel free to ask me anything else.";
+
+    }
+
+    if (query.includes("help")) {
+
+        return "Of course! I'm here to help. You can ask about projects, programming, creativity, productivity, learning and much more.";
+
+    }
+
+    if (query.includes("joke")) {
+
+        return "Why do programmers prefer dark mode? Because light attracts bugs! 😄";
+
+    }
+
+    if (query.includes("time")) {
+
+        return "I don't have access to a live clock in this demo, but you can check your device's current time.";
+
+    }
+
+    const responses = [
+
+        "That's an interesting question! Let's explore it step by step. A good starting point is to understand the main idea and then look at practical examples.",
+
+        "I like where you're going with this! Breaking a problem into smaller parts can make it much easier to understand and solve.",
+
+        "Great question! There are several ways to approach this. Start with the simplest solution, test your understanding, and improve from there.",
+
+        "That's worth exploring! Try looking at the bigger picture first, then focus on the details that matter most.",
+
+        "Interesting thought! Learning something new becomes easier when you combine curiosity with consistent practice."
+    ];
+
+    return responses[Math.floor(Math.random() * responses.length)];
+
+}
+
+
+// SHOW TYPING
+
+function showTyping() {
+
+    const row = document.createElement("div");
+
+    row.className = "message-row";
+    row.id = "typingIndicator";
+
+    row.innerHTML = `
+        <div class="message-avatar">N</div>
+
+        <div class="message-body">
+
+            <div class="message-name">NEXA</div>
+
+            <div class="typing">Thinking...</div>
+
+        </div>
+    `;
+
+    messages.appendChild(row);
+
+    messages.scrollTop = messages.scrollHeight;
+
+}
+
+
+// REMOVE TYPING
+
+function removeTyping() {
+
+    const typing = document.getElementById("typingIndicator");
+
+    if (typing) {
+        typing.remove();
+    }
+
+}
+
+
+// SEND MESSAGE
+
+async function sendMessage(text) {
+
+    text = text.trim();
+
+    if (!text || isThinking) return;
+
+    if (!activeConversation) {
+        createConversation();
+    }
+
+    const conversation = activeConversation;
+
+    conversation.messages.push({
+        role: "user",
+        text
+    });
+
+    if (conversation.title === "New conversation") {
+
+        conversation.title = text.length > 28
+            ? text.substring(0, 28) + "..."
+            : text;
+
+    }
+
+    renderHistory();
+    renderMessages();
+
+    messageInput.value = "";
+    messageInput.style.height = "auto";
+
+    isThinking = true;
+    sendButton.disabled = true;
+
+    showTyping();
+
+    const response = generateResponse(text);
+
+    await new Promise(resolve => {
+        setTimeout(resolve, 1000 + Math.random() * 1000);
+    });
+
+    removeTyping();
+
+    conversation.messages.push({
+        role: "assistant",
+        text: response
+    });
+
+    if (activeConversation === conversation) {
+
+        addMessageToScreen("assistant", response);
+
+        messages.scrollTop = messages.scrollHeight;
+
+    }
+
+    isThinking = false;
+    sendButton.disabled = false;
+
+    renderHistory();
+
+    messageInput.focus();
+
+}
+
+
+// FORM SUBMISSION
+
+chatForm.addEventListener("submit", event => {
+
+    event.preventDefault();
+
+    sendMessage(messageInput.value);
+
+});
+
+
+// ENTER TO SEND
+
+messageInput.addEventListener("keydown", event => {
+
+    if (event.key === "Enter" && !event.shiftKey) {
+
+        event.preventDefault();
+
+        chatForm.requestSubmit();
+
+    }
+
+});
+
+
+// AUTO RESIZE TEXTAREA
+
+messageInput.addEventListener("input", () => {
+
+    messageInput.style.height = "auto";
+
+    messageInput.style.height =
+        Math.min(messageInput.scrollHeight, 130) + "px";
+
+});
+
+
+// SUGGESTED PROMPTS
+
+document.querySelectorAll(".suggestion").forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        const prompt = button.dataset.prompt;
+
+        messageInput.value = prompt;
+
+        sendMessage(prompt);
+
+    });
+
+});
+
+
+// CLEAR CONVERSATIONS
+
+clearChatsButton.addEventListener("click", () => {
+
+    if (isThinking) return;
+
+    conversations = [];
+
+    activeConversation = null;
+
+    newChat();
+
+});
+
+
+// MOBILE SIDEBAR
+
+document.getElementById("menuToggle").addEventListener("click", () => {
+
+    document.getElementById("sidebar").classList.toggle("open");
+
+});
